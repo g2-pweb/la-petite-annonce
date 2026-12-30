@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titre %}Mes annonces{% endblock %}
+{% block contenu %}
+<h1>Mes annonces</h1>
+<p><a class="bouton" href="{% url 'annonces:publier' %}">Publier une annonce</a></p>
+{% for annonce in page %}
+<article class="carte annonce">
+  <h2>{{ annonce.titre }}</h2>
+  <p class="infos">{{ annonce.get_type_annonce_display }}<br>
+    {{ annonce.categorie }}, {{ annonce.zone }}. Publiée le {{ annonce.date_publication|date:"d/m/Y" }}.</p>
+  <p>{{ annonce.description|linebreaksbr }}</p>
+  {% if annonce.budget %}<p><strong>Budget :</strong> {{ annonce.budget }} FCFA</p>{% endif %}
+  <p><strong>Statut :</strong> {{ annonce.get_statut_display }}</p>
+  <div class="actions">
+    {% if annonce.est_ouverte %}
+      <a href="{% url 'annonces:modifier' annonce.pk %}">Modifier</a>
+      <form method="post" action="{% url 'annonces:cloturer' annonce.pk %}">{% csrf_token %}<button class="lien">Clôturer</button></form>
+    {% endif %}
+    <a href="{% url 'annonces:supprimer' annonce.pk %}">Supprimer</a>
+  </div>
+</article>
+{% empty %}
+<p>Vous n’avez pas encore d’annonce. Publiez la première.</p>
+{% endfor %}
+{% if page.has_other_pages %}
+<p class="actions">
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Précédent</a>{% endif %}
+  <span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Suivant</a>{% endif %}
+</p>
+{% endif %}
+{% endblock %}

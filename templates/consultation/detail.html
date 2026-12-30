@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titre %}{{ annonce.titre }} | La Petite Annonce{% endblock %}
+{% block contenu %}
+<p class="fil-ariane"><a href="{% url 'consultation:liste' %}">Toutes les annonces</a> / Détail</p>
+<article class="carte detail-annonce">
+  <div class="badges"><span class="badge-type">{% if annonce.type_annonce == 'BESOIN' %}Besoin{% else %}Disponibilité{% endif %}</span><span>{{ annonce.categorie.libelle }}</span></div>
+  <h1>{{ annonce.titre }}</h1>
+  <p class="infos">{{ annonce.zone.libelle }} · Publiée le {{ annonce.date_publication|date:'d/m/Y à H:i' }}</p>
+  <div class="description-annonce">{{ annonce.description|linebreaks }}</div>
+  {% if annonce.budget %}<p class="prix">Budget / tarif indicatif : {{ annonce.budget }} FCFA</p>{% endif %}
+  <div class="auteur-annonce"><span>Publié par</span><strong>{{ annonce.auteur.nom_public }}</strong></div>
+  {% if annonce.type_annonce == 'BESOIN' %}
+    {% if user.is_authenticated and user.est_prestataire %}
+      <p class="note-action">Vous pourrez répondre à cette annonce depuis cet espace lorsque le formulaire de réponse sera intégré.</p>
+    {% elif not user.is_authenticated %}
+      <p class="note-action"><a href="{% url 'accounts:connexion' %}?next={{ request.path|urlencode }}">Connectez-vous</a> pour accéder aux fonctionnalités réservées aux membres.</p>
+    {% endif %}
+  {% endif %}
+</article>
+{% endblock %}

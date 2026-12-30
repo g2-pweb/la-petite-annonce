@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titre %}La Petite Annonce{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script>document.documentElement.className = "js";</script>
 </head>
 <body>
   <header>
     <a class="marque" href="{% url 'accueil' %}">La Petite Annonce</a>
+    <button type="button" class="menu" aria-expanded="false">Menu</button>
     <nav>
+      <a href="{% url 'accueil' %}">Accueil</a>
+      <a href="{% url 'consultation:liste' %}">Rechercher</a>
       {% if user.is_authenticated %}
+        <a href="{% url 'annonces:publier' %}">Publier</a>
+        <a href="{% url 'annonces:mes_annonces' %}">Mes annonces</a>
         <a href="{% url 'accounts:profil' %}">Mon profil</a>
         <form method="post" action="{% url 'accounts:deconnexion' %}">{% csrf_token %}<button class="lien">Déconnexion</button></form>
       {% else %}
@@ -23,5 +29,7 @@
     {% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}
     {% block contenu %}{% endblock %}
   </main>
+  <footer>La Petite Annonce, les services près de chez vous.</footer>
+  <script src="{% static 'js/app.js' %}"></script>
 </body>
 </html>

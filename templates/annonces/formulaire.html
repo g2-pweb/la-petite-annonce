@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}{% if modification %}Modifier une annonce{% else %}Publier une annonce{% endif %}{% endblock %}
+{% block contenu %}
+<div class="carte">
+<h1>{% if modification %}Modifier l’annonce{% else %}Publier une annonce{% endif %}</h1>
+<form method="post" novalidate>{% csrf_token %}{{ form.as_p }}
+<button>{% if modification %}Enregistrer{% else %}Publier{% endif %}</button>
+<a href="{% url 'annonces:mes_annonces' %}">Annuler</a>
+</form>
+</div>
+<article class="carte annonce apercu" id="apercu" aria-label="Aperçu de l’annonce">
+  <h2></h2><p class="infos"></p><p class="texte"></p><strong></strong>
+</article>
+{% endblock %}

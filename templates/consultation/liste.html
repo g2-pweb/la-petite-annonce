@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titre %}Rechercher une annonce | La Petite Annonce{% endblock %}
+{% block contenu %}
+<section class="entete-page">
+  <p class="surtitre">CONSULTATION</p>
+  <h1>Trouvez le service qu'il vous faut</h1>
+  <p>Parcourez les annonces ouvertes et affinez les résultats selon vos critères.</p>
+</section>
+<form class="carte filtres" method="get" action="{% url 'consultation:liste' %}">
+  <div class="filtres-grille">
+    <p><label for="id_categorie">Catégorie</label>
+      <select id="id_categorie" name="categorie"><option value="">Toutes les catégories</option>
+        {% for categorie in categories %}<option value="{{ categorie.pk }}" {% if filtres.categorie == categorie.pk|stringformat:'s' %}selected{% endif %}>{{ categorie.libelle }}</option>{% endfor %}
+      </select></p>
+    <p><label for="id_zone">Commune / zone</label>
+      <input id="id_zone" name="zone" type="search" list="liste-zones" value="{{ filtres.zone }}" placeholder="Ex. Cocody, Abobo...">
+      <datalist id="liste-zones">{% for zone in zones %}<option value="{{ zone.libelle }}">{% endfor %}</datalist></p>
+    <p><label for="id_type">Type d'annonce</label>
+      <select id="id_type" name="type"><option value="">Tous les types</option>
+        <option value="BESOIN" {% if filtres.type == 'BESOIN' %}selected{% endif %}>Besoin</option>
+        <option value="DISPONIBILITE" {% if filtres.type == 'DISPONIBILITE' %}selected{% endif %}>Disponibilité</option>
+      </select></p>
+  </div>
+  <div class="actions"><button type="submit">Rechercher</button><a href="{% url 'consultation:liste' %}">Effacer les filtres</a></div>
+</form>
+<div class="resultats-entete"><h2>Les annonces</h2><span>{{ total_resultats }} résultat{{ total_resultats|pluralize }}</span></div>
+<div class="grille annonces-grille">
+  {% for annonce in page %}
+    <article class="carte annonce-carte">
+      <div class="badges"><span class="badge-type">{% if annonce.type_annonce == 'BESOIN' %}Besoin{% else %}Disponibilité{% endif %}</span><span>{{ annonce.categorie.libelle }}</span></div>
+      <h3><a href="{% url 'consultation:detail' annonce.pk %}">{{ annonce.titre }}</a></h3>
+      <p class="infos">{{ annonce.zone.libelle }} · {{ annonce.date_publication|date:'d/m/Y' }}</p>
+      <p>{{ annonce.description|truncatewords:22 }}</p>
+      {% if annonce.budget %}<p class="prix">{{ annonce.budget }} FCFA</p>{% endif %}
+      <a class="lien-detail" href="{% url 'consultation:detail' annonce.pk %}">Consulter l'annonce →</a>
+    </article>
+  {% empty %}
+    <div class="carte aucun-resultat"><h3>Aucune annonce trouvée</h3><p>Essayez de modifier ou de retirer un filtre pour élargir votre recherche.</p><a class="bouton" href="{% url 'consultation:liste' %}">Voir toutes les annonces</a></div>
+  {% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="pagination" aria-label="Pagination">
+  {% if page.has_previous %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.previous_page_number }}">← Précédent</a>{% endif %}
+  <span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.next_page_number }}">Suivant →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

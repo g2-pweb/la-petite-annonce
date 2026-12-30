@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titre %}La Petite Annonce : services de proximité à Abidjan{% endblock %}
+{% block contenu %}
+<section class="hero">
+  <h1>Trouvez un service près de chez vous</h1>
+  <p>Ménage, plomberie, déménagement, courses : publiez votre besoin ou proposez vos compétences à Abidjan.</p>
+  <form class="recherche-accueil" method="get" action="{% url 'consultation:liste' %}">
+    <label for="accueil-categorie">Catégorie</label>
+    <select id="accueil-categorie" name="categorie"><option value="">Toutes les catégories</option>{% for categorie in categories %}<option value="{{ categorie.pk }}">{{ categorie.libelle }}</option>{% endfor %}</select>
+    <label for="accueil-zone">Commune / zone</label>
+    <input id="accueil-zone" name="zone" type="search" list="accueil-zones" placeholder="Ex. Cocody, Abobo...">
+    <datalist id="accueil-zones">{% for zone in zones %}<option value="{{ zone.libelle }}">{% endfor %}</datalist>
+    <button type="submit">Rechercher</button>
+  </form>
+  <div class="boutons">
+    <a class="bouton" href="{% url 'consultation:liste' %}">Voir toutes les annonces</a>
+    <a class="bouton" href="{% url 'annonces:publier' %}?type=BESOIN">Publier un besoin</a>
+    <a class="bouton clair" href="{% url 'annonces:publier' %}?type=DISPONIBILITE">Proposer un service</a>
+  </div>
+  {% if not user.is_authenticated %}
+  <p class="compte"><a href="{% url 'accounts:inscription' %}">Créer un compte</a> ou <a href="{% url 'accounts:connexion' %}">se connecter</a></p>
+  {% endif %}
+</section>
+
+<h2>Les services</h2>
+<ul class="categories">
+  {% for categorie in categories %}<li>{{ categorie }}</li>{% endfor %}
+</ul>
+
+<h2>Comment ça marche</h2>
+<ol class="etapes">
+  <li><strong>Créez votre compte</strong>comme demandeur, prestataire, ou les deux.</li>
+  <li><strong>Publiez une annonce</strong>avec la catégorie, la commune et votre budget.</li>
+  <li><strong>Gérez vos annonces</strong>modifiez-les ou clôturez-les à tout moment.</li>
+</ol>
+
+<h2>Dernières annonces</h2>
+<div class="grille">
+  {% for annonce in annonces %}
+  <article class="carte annonce">
+    <h3><a href="{% url 'consultation:detail' annonce.pk %}">{{ annonce.titre }}</a></h3>
+    <p class="infos">{{ annonce.categorie }}, {{ annonce.zone }}</p>
+    <p>{{ annonce.description|truncatewords:20 }}</p>
+    {% if annonce.budget %}<p><strong>{{ annonce.budget }} FCFA</strong></p>{% endif %}
+  </article>
+  {% empty %}
+  <p>Aucune annonce pour le moment. Publiez la première.</p>
+  {% endfor %}
+</div>
+{% endblock %}

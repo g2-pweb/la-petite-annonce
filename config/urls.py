@@ -1,10 +1,17 @@
+import mimetypes
+
 from django.contrib import admin
 from django.urls import include, path
-from django.views.generic import RedirectView
+
+from consultation import views as consultation_views
+
+# Certains PC Windows déclarent mal les fichiers CSS : le navigateur les ignore alors.
+mimetypes.add_type("text/css", ".css", True)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("comptes/", include("accounts.urls")),
-    # Accueil provisoire : le lot 3 le remplacera par sa page d'accueil.
-    path("", RedirectView.as_view(pattern_name="accounts:profil"), name="accueil"),
+    path("annonces/", include("annonces.urls")),
+    path("rechercher/", include("consultation.urls")),
+    path("", consultation_views.accueil, name="accueil"),
 ]

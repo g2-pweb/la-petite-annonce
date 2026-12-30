@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titre %}Supprimer une annonce{% endblock %}
+{% block contenu %}
+<div class="carte">
+<h1>Supprimer l’annonce ?</h1>
+<p>« {{ annonce.titre }} » sera supprimée définitivement. Si elle est liée à une prestation, elle sera seulement désactivée.</p>
+<form method="post">{% csrf_token %}<button>Supprimer</button> <a href="{% url 'annonces:mes_annonces' %}">Annuler</a></form>
+</div>
+{% endblock %}
