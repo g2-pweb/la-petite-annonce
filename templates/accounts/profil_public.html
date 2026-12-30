@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+<h1>{{ membre.nom_public }}</h1>
+<p><strong>Zone :</strong> {{ profil.zone_intervention|default:"non renseignée" }}</p>
+<p>{{ profil.presentation|linebreaksbr }}</p>
+<p><strong>Compétences :</strong> {{ profil.competences|default:"—"|linebreaksbr }}</p>
+{% if profil.tarif_indicatif is not None %}<p><strong>Tarif indicatif :</strong> {{ profil.tarif_indicatif }} FCFA</p>{% endif %}
+{% if telephone %}<p><strong>Téléphone :</strong> {{ telephone }}</p>{% endif %}
+</div>
+{% endblock %}

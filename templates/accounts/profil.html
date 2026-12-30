@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+<h1>{{ user.first_name }} {{ user.last_name }}</h1>
+<p>{{ user.email }}</p>
+<p><strong>Rôles :</strong> {% if user.est_demandeur %}Demandeur{% endif %}{% if user.est_demandeur and user.est_prestataire %}, {% endif %}{% if user.est_prestataire %}Prestataire{% endif %}</p>
+<p><strong>Téléphone :</strong> {{ profil.telephone|default:"non renseigné" }} ({% if profil.telephone_visible %}visible par les membres{% else %}masqué{% endif %})</p>
+<p><strong>Zone :</strong> {{ profil.zone_intervention|default:"non renseignée" }}</p>
+<p><strong>Présentation :</strong> {{ profil.presentation|default:"—"|linebreaksbr }}</p>
+{% if user.est_prestataire %}
+<p><strong>Compétences :</strong> {{ profil.competences|default:"—"|linebreaksbr }}</p>
+<p><strong>Tarif indicatif :</strong> {% if profil.tarif_indicatif is not None %}{{ profil.tarif_indicatif }} FCFA{% else %}—{% endif %}</p>
+<p><a href="{% url "accounts:profil_public" user.pk %}">Voir ma page publique</a></p>
+{% endif %}
+<a class="bouton" href="{% url "accounts:modifier_profil" %}">Modifier</a>
+</div>
+{% endblock %}

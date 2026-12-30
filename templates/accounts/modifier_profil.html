@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+<h1>Modifier mon profil</h1>
+<form method="post" novalidate>{% csrf_token %}{{ user_form.as_p }}{{ profil_form.as_p }}<button>Enregistrer</button></form>
+</div>
+{% endblock %}
